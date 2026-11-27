@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="pt-BR" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerenciador de projetos e tarefas para equipes | Mira</title>
+<meta name="description" content="Organize projetos, distribua tarefas no kanban e acompanhe prazos, comentários e histórico. Gerenciador de projetos para grupos de trabalho e equipes pequenas.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#4d0279">
+
+<!-- Ao publicar, descomente e preencha com o domínio real:
+<link rel="canonical" href="https://SEU-DOMINIO/">
+<meta property="og:url" content="https://SEU-DOMINIO/">
+<meta property="og:image" content="https://SEU-DOMINIO/og.png">
+<meta name="twitter:image" content="https://SEU-DOMINIO/og.png">
+-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Mira">
+<meta property="og:title" content="Gerenciador de projetos e tarefas para equipes | Mira">
+<meta property="og:description" content="Organize projetos, distribua tarefas no kanban e acompanhe prazos, comentários e histórico. Gerenciador de projetos para grupos de trabalho e equipes pequenas.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234d0279'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23c1ff72' stroke='%23dbb5ee' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='5.5' fill='%234d0279'/%3E%3C/svg%3E">
+
+<script>
+  /* Movimento: só liga com JavaScript, sem "reduzir movimento" e com suporte a IntersectionObserver.
+     Para ver a página parada, acrescente ?still ao endereço. */
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (/[?&]still\b/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+      d.classList.add('motion');
+      if (matchMedia('(min-width: 1000px) and (min-height: 700px)').matches) d.classList.add('scenes');
+      if (!location.hash) d.classList.add('intro');
+      setTimeout(function () { if (!d.dataset.ready) d.classList.remove('motion', 'scenes', 'intro'); }, 6000);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500..900&family=Outfit:wght@400..700&display=swap">
+<link rel="stylesheet" href="styles.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Mira",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "description": "Gerenciador de projetos e tarefas para grupos de trabalho e equipes pequenas, com quadro kanban, equipe com papéis, comentários, histórico de atividades e relatórios.",
+      "featureList": [
+        "Painel com indicadores de projetos e tarefas",
+        "Projetos com administrador e membros",
+        "Tarefas com prioridade, prazo, status e vários responsáveis",
+        "Quadro kanban",
+        "Comentários e histórico de atividades",
+        "Relatórios de progresso e produtividade"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "O que é o Mira?", "acceptedAnswer": { "@type": "Answer", "text": "O Mira é um gerenciador de projetos e tarefas para grupos de trabalho e equipes pequenas. Ele reúne projetos, equipe, tarefas em kanban, comentários, histórico de atividades e relatórios em um só lugar." } },
+        { "@type": "Question", "name": "Para quem o Mira serve?", "acceptedAnswer": { "@type": "Answer", "text": "Para equipes pequenas e grupos que entregam projetos juntos: o lançamento de uma loja online, uma campanha, um site, uma pesquisa ou um trabalho de faculdade. Serve para quem precisa saber quem faz o quê e até quando." } },
+        { "@type": "Question", "name": "Como adiciono pessoas a um projeto?", "acceptedAnswer": { "@type": "Answer", "text": "O administrador do projeto adiciona pessoas pelo e-mail. A pessoa precisa ter uma conta no Mira, e ninguém entra duas vezes no mesmo projeto." } },
+        { "@type": "Question", "name": "Qual a diferença entre administrador e membro?", "acceptedAnswer": { "@type": "Answer", "text": "O administrador gerencia o projeto, a equipe e as tarefas, incluindo papéis e a entrada e saída de participantes. O membro visualiza o projeto, cria e atualiza tarefas e conversa com os demais participantes." } },
+        { "@type": "Question", "name": "O que fica registrado no histórico?", "acceptedAnswer": { "@type": "Answer", "text": "A criação da tarefa e as mudanças de status, prioridade, prazo, responsáveis, título e descrição. Cada registro mostra quem alterou, quando, o valor anterior e o novo." } },
+        { "@type": "Question", "name": "Posso usar o Mira no celular?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. A interface se adapta a computador, tablet e celular." } },
+        { "@type": "Question", "name": "Posso participar de mais de um projeto?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você pode participar de vários projetos, com um papel em cada um, e vê todos no painel inicial." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="intro-screen" aria-hidden="true">
+  <div class="intro-box">
+    <div class="intro-word"><span>m<span class="wm-i">ı</span>ra</span></div>
+    <div class="intro-line"><i></i></div>
+  </div>
+</div>
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Mira, início da página"><span aria-hidden="true">m<span class="wm-i">ı</span>ra</span></a>
+    <nav class="nav" aria-label="Seções da página">
+      <a href="#recursos">Recursos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#regras">Regras</a>
+      <a href="#perguntas">Perguntas</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn--ghost" href="/login">Entrar</a>
+      <a class="btn btn--ink" href="/cadastro">Criar conta</a>
+    </div>
+  </div>
+  <div class="scroll-trail" aria-hidden="true"><i></i><i></i></div>
+</header>
+
+<nav class="dots" aria-label="Seções da página">
+  <a href="#topo" aria-label="Início"><i></i><span>Início</span></a>
+  <a href="#problema" aria-label="O problema"><i></i><span>O problema</span></a>
+  <a href="#recursos" aria-label="Recursos"><i></i><span>Recursos</span></a>
+  <a href="#como-funciona" aria-label="Como funciona"><i></i><span>Como funciona</span></a>
+  <a href="#regras" aria-label="Regras"><i></i><span>Regras</span></a>
+  <a href="#perguntas" aria-label="Perguntas"><i></i><span>Perguntas</span></a>
+  <a href="#chamada" aria-label="Criar conta"><i></i><span>Criar conta</span></a>
+</nav>
+
+<main id="conteudo">
+
+  <section class="hero on-dark" id="topo" aria-labelledby="h1">
+    <div class="wrap">
+      <div class="hero-head">
+        <h1 class="h-display" id="h1" data-split="rise">Cada tarefa do grupo com dono, prazo e histórico.</h1>
+        <div class="hero-copy">
+          <p class="lead" data-hero style="--d:520">O Mira é um gerenciador de projetos e tarefas para grupos de trabalho e equipes pequenas. Veja <strong>quem faz o quê, até quando</strong> e acompanhe tudo no kanban até a entrega.</p>
+          <div class="hero-actions" data-hero style="--d:640">
+            <a class="btn btn--primary btn--lg" href="/cadastro">Criar conta</a>
+            <a class="btn btn--secondary btn--lg" href="#recursos">Ver como funciona</a>
+          </div>
+          <p class="hero-note" data-hero style="--d:760">Para criar a conta, você só precisa de nome completo, e-mail e senha.</p>
+        </div>
+      </div>
+
+      <div class="board" id="board" role="region" aria-label="Exemplo interativo: quadro de tarefas e histórico" data-hero style="--d:600">
+        <div class="board-main">
+          <div class="board-top">
+            <div class="board-id">
+              <span class="mark mark--ink" aria-hidden="true">EC</span>
+              <div>
+                <p class="board-name">Lançamento do e-commerce</p>
+                <div class="board-people">
+                  <div class="avs avs--pick" role="group" aria-label="Filtrar as tarefas por pessoa">
+                    <button type="button" class="av-btn" data-who="marina" aria-pressed="false" aria-label="Ver só as tarefas de Marina Alves"><span class="av" aria-hidden="true">MA</span></button>
+                    <button type="button" class="av-btn" data-who="davi" aria-pressed="false" aria-label="Ver só as tarefas de Davi Souza"><span class="av" aria-hidden="true">DS</span></button>
+                    <button type="button" class="av-btn" data-who="lia" aria-pressed="false" aria-label="Ver só as tarefas de Lia Fontes"><span class="av" aria-hidden="true">LF</span></button>
+                    <button type="button" class="av-btn" data-who="caio" aria-pressed="false" aria-label="Ver só as tarefas de Caio Mendes"><span class="av" aria-hidden="true">CM</span></button>
+                  </div>
+                  <p class="board-sub">4 participantes</p>
+                </div>
+              </div>
+            </div>
+            <div class="board-flags">
+              <span class="tag tag--andamento"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle class="live-ring" cx="12" cy="12" r="9" fill="currentColor"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/></svg>Em andamento</span>
+              <span class="tag tag--atrasada" id="late-tag"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 3 19.5h18z"/><path d="M12 10v4M12 17v.01"/></svg><span id="late-n">1 atrasada</span></span>
+            </div>
+          </div>
+
+          <div class="progress">
+            <div class="progress-text"><span><b id="done">2</b> de <span id="total">7</span> tarefas concluídas</span><span class="mono" id="pct">29%</span></div>
+            <div class="track" aria-hidden="true"><div class="track-fill" id="fill" style="width:29%"></div><span class="track-now" id="now" style="left:29%"></span></div>
+          </div>
+
+          <div class="board-tools">
+            <p class="board-hint" id="filter-hint" aria-live="polite" hidden><span id="filter-text"></span> <button type="button" class="link-btn" id="filter-clear">Limpar filtro</button></p>
+            <button class="btn btn--secondary btn--sm" type="button" id="new-task" aria-expanded="false" aria-controls="task-form"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nova tarefa</button>
+          </div>
+
+          <form class="task-form" id="task-form" novalidate hidden aria-labelledby="task-form-title">
+            <p class="task-form-title" id="task-form-title">Nova tarefa</p>
+            <div class="field field--wide">
+              <label for="nt-title">Título</label>
+              <input id="nt-title" name="title" type="text" maxlength="60" autocomplete="off" placeholder="Ex.: Ativar o cálculo de frete grátis" aria-describedby="nt-title-err">
+              <p class="field-err" id="nt-title-err" hidden></p>
+            </div>
+            <fieldset class="field">
+              <legend>Prioridade</legend>
+              <div class="seg-radio">
+                <label><input type="radio" name="prio" value="baixa"><span>Baixa</span></label>
+                <label><input type="radio" name="prio" value="media" checked><span>Média</span></label>
+                <label><input type="radio" name="prio" value="alta"><span>Alta</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="nt-due">Prazo</label>
+              <input id="nt-due" name="due" type="date" aria-describedby="nt-due-err">
+              <p class="field-err" id="nt-due-err" hidden></p>
+            </div>
+            <fieldset class="field field--wide">
+              <legend>Responsáveis</legend>
+              <div class="pick-row">
+                <label class="chip-pick"><input type="checkbox" name="who" value="marina" aria-describedby="nt-who-err"><span class="av" aria-hidden="true">MA</span>Marina</label>
+                <label class="chip-pick"><input type="checkbox" name="who" value="davi" aria-describedby="nt-who-err"><span class="av" aria-hidden="true">DS</span>Davi</label>
+                <label class="chip-pick"><input type="checkbox" name="who" value="lia" aria-describedby="nt-who-err"><span class="av" aria-hidden="true">LF</span>Lia</label>
+                <label class="chip-pick"><input type="checkbox" name="who" value="caio" aria-describedby="nt-who-err"><span class="av" aria-hidden="true">CM</span>Caio</label>
+              </div>
+              <p class="field-err" id="nt-who-err" hidden></p>
+            </fieldset>
+            <div class="task-form-actions">
+              <button class="btn btn--primary btn--sm" type="submit">Criar tarefa</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="task-cancel">Cancelar</button>
+            </div>
+          </form>
+
+          <div class="seg seg--cols" id="col-seg" role="group" aria-label="Escolher a coluna do quadro">
+            <button type="button" id="seg-pendente" data-col="pendente" aria-pressed="false">Pendente <span class="n">3</span></button>
+            <button type="button" id="seg-andamento" data-col="andamento" aria-pressed="true">Em andamento <span class="n">2</span></button>
+            <button type="button" id="seg-concluida" data-col="concluida" aria-pressed="false">Concluída <span class="n">2</span></button>
+          </div>
+
+          <div class="cols">
+            <div class="col" data-col="pendente" role="group" aria-labelledby="c-pendente" style="--ci:0">
+              <div class="col-head"><p id="c-pendente">Pendente</p><span class="col-count">3</span></div>
+              <ul class="cards"></ul>
+            </div>
+            <div class="col" data-col="andamento" role="group" aria-labelledby="c-andamento" style="--ci:1">
+              <div class="col-head"><p id="c-andamento">Em andamento</p><span class="col-count">2</span></div>
+              <ul class="cards"></ul>
+            </div>
+            <div class="col" data-col="concluida" role="group" aria-labelledby="c-concluida" style="--ci:2">
+              <div class="col-head"><p id="c-concluida">Concluída</p><span class="col-count">2</span></div>
+              <ul class="cards"></ul>
+            </div>
+          </div>
+          <noscript><p class="mock-note">Ative o JavaScript para mexer no quadro de exemplo.</p></noscript>
+        </div>
+
+        <aside class="hist" aria-labelledby="hist-title">
+          <div class="hist-head"><p class="hist-title" id="hist-title">Histórico</p><span class="hist-count" id="hist-count"></span></div>
+          <ol class="hist-list" id="hist-list"></ol>
+        </aside>
+        <p class="vh" id="live" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem scene" id="problema" aria-labelledby="problema-t">
+    <div class="scene-pin">
+      <div class="wrap">
+        <h2 class="h-section problem-title" id="problema-t" data-split="fill">Trabalho em grupo se perde nos detalhes.</h2>
+        <ul class="problem-list">
+          <li class="pl pl-1" data-flow style="--i:0"><strong>Quem ficou com o quê?</strong><p>A tarefa foi combinada no chat e ninguém lembra de quem era.</p></li>
+          <li class="pl pl-2" data-flow style="--i:1"><strong>O prazo mudou?</strong><p>A data certa ficou numa conversa antiga ou numa planilha que ninguém atualiza.</p></li>
+          <li class="pl pl-3" data-flow style="--i:2"><strong>Falta muito para entregar?</strong><p>Só se descobre perto do prazo, quando já não dá para redistribuir.</p></li>
+        </ul>
+        <p class="problem-close" data-split="fill"><strong>O Mira junta responsável, prazo e status em um só lugar</strong> e guarda tudo o que mudou, para o grupo inteiro ver.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="explore" id="recursos" aria-labelledby="recursos-t">
+    <div class="wrap">
+      <div class="explore-head">
+        <h2 class="h-section" id="recursos-t" data-split="rise">Gerencie projetos e tarefas, do painel ao relatório final</h2>
+        <p class="lead" data-reveal style="--i:2">Cinco áreas cobrem o trabalho do grupo, do primeiro acesso até a entrega. Clique em cada uma e experimente.</p>
+      </div>
+
+      <div class="app" data-reveal="pop">
+        <div class="app-side">
+          <div class="app-nav" role="tablist" aria-orientation="vertical" aria-label="Áreas do Mira">
+            <button class="app-tab" role="tab" type="button" id="tab-painel" aria-controls="pane-painel" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Painel</button>
+            <button class="app-tab" role="tab" type="button" id="tab-equipe" aria-controls="pane-equipe" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 19c.6-3.3 3.1-5 6.5-5s5.9 1.7 6.5 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.4.2 4 1.6 4.5 4.3"/></svg>Projetos e equipe</button>
+            <button class="app-tab" role="tab" type="button" id="tab-tarefas" aria-controls="pane-tarefas" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6.5H20M9.5 12H20M9.5 17.5H20"/><path d="m3.5 6.5 1.4 1.4 2.4-2.8M3.5 12l1.4 1.4 2.4-2.8M3.5 17.5l1.4 1.4 2.4-2.8"/></svg>Tarefas</button>
+            <button class="app-tab" role="tab" type="button" id="tab-detalhe" aria-controls="pane-detalhe" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16V16H9.5L5.5 19.5V16H4z"/></svg>Comentários e histórico</button>
+            <button class="app-tab" role="tab" type="button" id="tab-relatorios" aria-controls="pane-relatorios" aria-selected="false" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Relatórios</button>
+          </div>
+          <div class="app-account"><span class="av" aria-hidden="true">MA</span><div><b>Minha conta</b><span>Marina Alves</span></div></div>
+        </div>
+
+        <div class="app-main">
+          <div class="pane" role="tabpanel" id="pane-painel" aria-labelledby="tab-painel">
+            <div class="pane-head">
+              <h3>Painel: o que pede atenção hoje</h3>
+              <p>Ao entrar, você vê em quantos projetos participa e quantas tarefas estão atribuídas a você, pendentes, concluídas e atrasadas. Os projetos recentes ficam logo abaixo.</p>
+            </div>
+            <div class="mock" data-mock="painel"></div>
+          </div>
+
+          <div class="pane" role="tabpanel" id="pane-equipe" aria-labelledby="tab-equipe">
+            <div class="pane-head">
+              <h3>Projetos e equipe, com papéis claros</h3>
+              <p>Quem cria o projeto vira administrador. Ele adiciona pessoas pelo e-mail, define quem é administrador e quem é membro e consulta as tarefas de cada participante.</p>
+            </div>
+            <div class="mock" data-mock="equipe"></div>
+          </div>
+
+          <div class="pane" role="tabpanel" id="pane-tarefas" aria-labelledby="tab-tarefas">
+            <div class="pane-head">
+              <h3>Tarefas com prioridade, prazo e responsáveis</h3>
+              <p>Cada tarefa tem prioridade, prazo, status e uma ou mais pessoas responsáveis, todas participantes do projeto. Filtre a lista, busque pelo título ou veja as mesmas tarefas em colunas no kanban.</p>
+            </div>
+            <div class="mock" data-mock="tarefas"></div>
+          </div>
+
+          <div class="pane" role="tabpanel" id="pane-detalhe" aria-labelledby="tab-detalhe">
+            <div class="pane-head">
+              <h3>Conversa e histórico dentro da tarefa</h3>
+              <p>Cada tarefa tem comentários em ordem cronológica. O histórico registra criação, status, prioridade, prazo, responsáveis, título e descrição, com quem alterou, quando, o valor anterior e o novo.</p>
+            </div>
+            <div class="mock" data-mock="detalhe"></div>
+          </div>
+
+          <div class="pane" role="tabpanel" id="pane-relatorios" aria-labelledby="tab-relatorios">
+            <div class="pane-head">
+              <h3>Relatórios: quanto falta e quem está carregando o quê</h3>
+              <p>Veja tarefas por situação e por prioridade, o progresso de cada projeto, a produtividade de cada participante e a lista de tarefas atrasadas, com dados dos projetos em que você participa.</p>
+            </div>
+            <div class="mock" data-mock="relatorios"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-ink on-dark scene" id="como-funciona" aria-labelledby="como-t">
+    <div class="scene-pin">
+      <div class="wrap">
+        <h2 class="h-section" id="como-t" data-split="rise">Como organizar um projeto em grupo, em quatro passos</h2>
+        <ol class="trail">
+          <li data-flow style="--a:.16;--i:0"><span class="trail-n" aria-hidden="true">1</span><h3>Crie o projeto</h3><p>Dê nome, descrição, datas e situação. Quem cria vira administrador.</p></li>
+          <li data-flow style="--a:.36;--i:1"><span class="trail-n" aria-hidden="true">2</span><h3>Adicione a equipe</h3><p>Convide pessoas pelo e-mail. Quem já tem conta entra como administrador ou membro.</p></li>
+          <li data-flow style="--a:.56;--i:2"><span class="trail-n" aria-hidden="true">3</span><h3>Distribua as tarefas</h3><p>Escolha responsáveis, prioridade e prazo. Uma tarefa pode ter mais de uma pessoa.</p></li>
+          <li data-flow style="--a:.76;--i:3"><span class="trail-n" aria-hidden="true">4</span><h3>Acompanhe até a entrega</h3><p>Mova tarefas no kanban, comente e consulte o histórico e os relatórios.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules" id="regras" aria-labelledby="regras-t">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h-section" id="regras-t" data-split="rise">Regras que valem em todo projeto</h2>
+        <p class="prose">Elas já vêm prontas. O grupo não precisa combinar nem lembrar de nenhuma.</p>
+      </div>
+      <ul class="rule-list" data-stagger>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Só participantes são responsáveis.</strong><p>Uma tarefa só pode ser atribuída a quem está no projeto.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Só a administração mexe na equipe.</strong><p>Adicionar ou remover pessoas e mudar papéis é com o administrador do projeto.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Todo projeto tem administrador.</strong><p>O único administrador não consegue se remover, então o projeto nunca fica sem responsável.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>O prazo não vem antes da criação.</strong><p>O Mira recusa um prazo anterior à data em que a tarefa foi criada.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Toda mudança fica no histórico.</strong><p>Status, prioridade, prazo, responsáveis, título e descrição: cada alteração mostra quem fez, quando, o valor anterior e o novo.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Cada pessoa cuida dos próprios comentários.</strong><p>Só quem escreveu um comentário pode editar ou apagar.</p></div></li>
+        <li><span class="tick"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><div><strong>Senhas protegidas.</strong><p>A senha é guardada com criptografia, nunca em texto puro, e só quem fez login acessa os projetos.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="faq-sec" id="perguntas" aria-labelledby="faq-t">
+    <div class="wrap split">
+      <div class="split-head">
+        <h2 class="h-section" id="faq-t" data-split="rise">Perguntas frequentes</h2>
+        <p class="prose">O básico sobre como o Mira funciona.</p>
+      </div>
+      <div class="faq">
+        <details name="faq">
+          <summary>O que é o Mira?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">O Mira é um gerenciador de projetos e tarefas para grupos de trabalho e equipes pequenas. Ele reúne projetos, equipe, tarefas em kanban, comentários, histórico de atividades e relatórios em um só lugar.</p>
+        </details>
+        <details name="faq">
+          <summary>Para quem o Mira serve?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">Para equipes pequenas e grupos que entregam projetos juntos: o lançamento de uma loja online, uma campanha, um site, uma pesquisa ou um trabalho de faculdade. Serve para quem precisa saber quem faz o quê e até quando.</p>
+        </details>
+        <details name="faq">
+          <summary>Como adiciono pessoas a um projeto?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">O administrador do projeto adiciona pessoas pelo e-mail. A pessoa precisa ter uma conta no Mira, e ninguém entra duas vezes no mesmo projeto.</p>
+        </details>
+        <details name="faq">
+          <summary>Qual a diferença entre administrador e membro?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">O administrador gerencia o projeto, a equipe e as tarefas, incluindo papéis e a entrada e saída de participantes. O membro visualiza o projeto, cria e atualiza tarefas e conversa com os demais participantes.</p>
+        </details>
+        <details name="faq">
+          <summary>O que fica registrado no histórico?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">A criação da tarefa e as mudanças de status, prioridade, prazo, responsáveis, título e descrição. Cada registro mostra quem alterou, quando, o valor anterior e o novo.</p>
+        </details>
+        <details name="faq">
+          <summary>Posso usar o Mira no celular?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">Sim. A interface se adapta a computador, tablet e celular.</p>
+        </details>
+        <details name="faq">
+          <summary>Posso participar de mais de um projeto?<span class="plus" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
+          <p class="ans">Sim. Você pode participar de vários projetos, com um papel em cada um, e vê todos no painel inicial.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="chamada" aria-labelledby="cta-t">
+    <div class="wrap cta-copy">
+      <h2 class="h-display" id="cta-t" data-split="rise">Mire na entrega. O Mira organiza o caminho.</h2>
+      <p class="lead" data-reveal style="--i:3">Crie sua conta e monte o primeiro projeto com a equipe.</p>
+      <div data-reveal style="--i:4"><a class="btn btn--ink btn--lg" href="/cadastro">Criar conta</a></div>
+      <svg class="cta-trail" viewBox="0 0 640 40" fill="none" aria-hidden="true">
+        <line class="trail-solid" x1="12" y1="20" x2="360" y2="20" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <line class="trail-dashed" x1="376" y1="20" x2="584" y2="20" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8" stroke-linecap="round"/>
+        <line class="trail-draw" x1="376" y1="20" x2="584" y2="20" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="1"/>
+        <circle class="tn" style="--a:.02" cx="12" cy="20" r="8" fill="currentColor"/>
+        <circle class="tn" style="--a:.26" cx="132" cy="20" r="8" fill="currentColor"/>
+        <circle class="tn" style="--a:.5" cx="252" cy="20" r="8" fill="currentColor"/>
+        <circle class="tn" style="fill:var(--white);--a:.7" cx="360" cy="20" r="10" stroke="currentColor" stroke-width="3"/>
+        <g class="trail-target">
+          <circle cx="612" cy="20" r="14" stroke="currentColor" stroke-width="3"/>
+          <circle class="trail-dot" cx="612" cy="20" r="5" fill="currentColor"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+</main>
+
+<footer class="foot on-dark">
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <a class="brand" href="#topo" aria-label="Mira, início da página"><span aria-hidden="true">m<span class="wm-i">ı</span>ra</span></a>
+        <p class="foot-tag">Gerenciador de projetos e tarefas para grupos de trabalho e equipes pequenas.</p>
+      </div>
+      <nav class="foot-nav" aria-label="Rodapé">
+        <a href="#recursos">Recursos</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#regras">Regras</a>
+        <a href="#perguntas">Perguntas</a>
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Criar conta</a>
+      </nav>
+    </div>
+    <p class="foot-note">© 2026 Mira.</p>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
